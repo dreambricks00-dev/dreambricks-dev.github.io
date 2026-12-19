@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>드림브릭스 | 바이럴 마케팅 전문 실행사</title>
+<meta name="description" content="드림브릭스는 카페 바이럴 기획·업로드, 댓글 반응 추적, 인플루언서 마케팅, 플레이스·쇼핑 상위노출까지 실행하는 바이럴 전문 실행사입니다. 구글 시트 리포트로 진행 상황을 실시간 공유합니다.">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="드림브릭스 | 바이럴 마케팅 전문 실행사">
+<meta property="og:description" content="기획부터 원고, 업로드, 댓글 반응 추적, 리포트까지. 대형 프로젝트 경험을 갖춘 바이럴 전문 실행사 드림브릭스가 맡은 일을 끝까지 실행합니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Crect x='8' y='8' width='12' height='5' rx='1.5' fill='%232563EB'/%3E%3Crect x='8' y='15' width='7' height='5' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='17' y='15' width='7' height='5' rx='1.5' fill='%2360A5FA'/%3E%3Crect x='8' y='22' width='16' height='5' rx='1.5' fill='%2394A3B8'/%3E%3C/svg%3E">
+
+<style>
+/* =========================================================
+   1. Design tokens
+   ========================================================= */
+:root{
+  --navy:#0F172A;
+  --navy-2:#1E293B;
+  --navy-3:#334155;
+  --white:#FFFFFF;
+  --slate:#F8FAFC;
+  --slate-2:#F1F5F9;
+  --line:#E2E8F0;
+  --line-strong:#CBD5E1;
+  --muted:#64748B;
+  --muted-light:#94A3B8;
+  --accent:#2563EB;
+  --accent-dark:#1D4ED8;
+  --accent-soft:#EFF4FF;
+  --accent-line:#DBE6FE;
+  --success:#0E9F6E;
+  --radius-sm:10px;
+  --radius:14px;
+  --radius-lg:20px;
+  --radius-xl:28px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.04);
+  --shadow-md:0 4px 12px rgba(15,23,42,.06), 0 2px 4px rgba(15,23,42,.04);
+  --shadow-lg:0 24px 60px -24px rgba(15,23,42,.28), 0 8px 20px -12px rgba(15,23,42,.12);
+  --maxw:1180px;
+  --header-h:72px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* =========================================================
+   2. Reset & base
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 16px)}
+body{
+  margin:0;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  color:var(--navy);
+  background:var(--white);
+  font-size:16px;
+  line-height:1.7;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body.no-scroll{overflow:hidden}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+ul,ol{margin:0; padding:0; list-style:none}
+a{color:inherit; text-decoration:none}
+img,svg{display:block; max-width:100%}
+button,input,select,textarea{font:inherit; color:inherit}
+button{cursor:pointer; background:none; border:0}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+::selection{background:var(--accent); color:#fff}
+
+.container{width:min(var(--maxw), 100% - 48px); margin-inline:auto}
+.section{padding:104px 0}
+.section--slate{background:var(--slate); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.section--slate + .section--slate{border-top:0}
+.section--tight{padding:80px 0}
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--accent);
+}
+.eyebrow::before{content:""; width:18px; height:2px; border-radius:2px; background:var(--accent)}
+.section-head{max-width:640px; margin-bottom:52px}
+.section-head h2{
+  font-size:clamp(28px,3.4vw,42px);
+  line-height:1.28; letter-spacing:-.035em; font-weight:700; margin:16px 0 16px;
+}
+.section-head p{color:var(--muted); font-size:17px; line-height:1.75}
+.section-head--center{margin-inline:auto; text-align:center}
+.section-head--center .eyebrow::before{display:none}
+
+/* Scroll reveal */
+.reveal{opacity:0; transform:translateY(20px); transition:opacity .7s var(--ease), transform .7s var(--ease)}
+.reveal.is-visible{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1; transform:none; transition:none}
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  height:52px; padding:0 26px; border-radius:12px;
+  font-size:15px; font-weight:600; letter-spacing:-.01em;
+  transition:transform .2s var(--ease), background-color .2s var(--ease), box-shadow .25s var(--ease), border-color .2s var(--ease);
+  white-space:nowrap;
+}
+.btn svg{width:18px; height:18px; flex:none; transition:transform .25s var(--ease)}
+.btn:hover svg.arrow{transform:translateX(3px)}
+.btn--primary{background:var(--accent); color:#fff; box-shadow:0 10px 24px -12px rgba(37,99,235,.7)}
+.btn--primary:hover{background:var(--accent-dark); transform:translateY(-2px); box-shadow:0 16px 30px -14px rgba(37,99,235,.75)}
+.btn--ghost{background:transparent; color:var(--navy); border:1px solid var(--line-strong)}
+.btn--ghost:hover{background:var(--slate); border-color:var(--navy-3)}
+.btn--light{background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.22)}
+.btn--light:hover{background:rgba(255,255,255,.14)}
+.btn--block{width:100%}
+
+/* =========================================================
+   3. Header
+   ========================================================= */
+.site-header{
+  position:fixed; inset:0 0 auto 0; z-index:100;
+  height:var(--header-h);
+  display:flex; align-items:center;
+  background:rgba(255,255,255,.82);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s var(--ease), box-shadow .25s var(--ease), background-color .25s var(--ease);
+}
+.site-header.is-scrolled{border-bottom-color:var(--line); box-shadow:0 1px 20px rgba(15,23,42,.05)}
+.header-inner{display:flex; align-items:center; justify-content:space-between; gap:24px; width:min(var(--maxw), 100% - 48px); margin-inline:auto}
+
+.brand{display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:18px; letter-spacing:-.03em}
+.brand-mark{width:32px; height:32px; flex:none}
+.brand small{display:block; font-size:10px; font-weight:600; letter-spacing:.14em; color:var(--muted-light); text-transform:uppercase; line-height:1.2; margin-top:1px}
+
+.nav-desktop{display:flex; align-items:center; gap:6px}
+.nav-desktop a{
+  padding:9px 14px; border-radius:9px; font-size:15px; font-weight:500; color:var(--navy-2);
+  transition:background-color .18s var(--ease), color .18s var(--ease);
+}
+.nav-desktop a:hover{background:var(--slate-2); color:var(--navy)}
+.header-cta{display:flex; align-items:center; gap:12px}
+.header-cta .btn{height:44px; padding:0 20px; font-size:14px}
+
+.nav-toggle{
+  display:none; width:44px; height:44px; border-radius:11px; border:1px solid var(--line);
+  align-items:center; justify-content:center; background:#fff;
+}
+.nav-toggle span{position:relative; display:block; width:18px; height:2px; border-radius:2px; background:var(--navy); transition:transform .3s var(--ease), background-color .2s}
+.nav-toggle span::before,.nav-toggle span::after{content:""; position:absolute; left:0; width:18px; height:2px; border-radius:2px; background:var(--navy); transition:transform .3s var(--ease), top .3s, opacity .2s}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{top:0; transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{top:0; transform:rotate(-45deg)}
+
+/* Mobile drawer */
+.mobile-menu{
+  position:fixed; inset:0; z-index:99; background:var(--navy); color:#fff;
+  padding:calc(var(--header-h) + 24px) 24px 40px;
+  display:flex; flex-direction:column;
+  overflow-y:auto; overscroll-behavior:contain;
+  opacity:0; visibility:hidden; transform:translateY(-8px);
+  transition:opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
+}
+.mobile-menu.is-open{opacity:1; visibility:visible; transform:none}
+.mobile-menu nav{display:flex; flex-direction:column; border-top:1px solid rgba(255,255,255,.1)}
+.mobile-menu nav a{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 4px; font-size:20px; font-weight:600; letter-spacing:-.02em;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.mobile-menu nav a span{font-size:12px; font-weight:600; color:var(--muted-light); letter-spacing:.08em}
+.mobile-menu .btn{margin-top:auto}
+.mobile-menu .menu-foot{color:var(--muted-light); font-size:13px; margin-top:20px; line-height:1.7}
+
+/* =========================================================
+   4. Hero
+   ========================================================= */
+.hero{
+  position:relative; overflow:hidden;
+  background:var(--navy); color:#fff;
+  padding:calc(var(--header-h) + 84px) 0 96px;
+}
+.hero::before{
+  content:""; position:absolute; inset:0;
+  background-image:linear-gradient(rgba(148,163,184,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.09) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 90% 70% at 70% 10%, #000 30%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 70% 10%, #000 30%, transparent 78%);
+  pointer-events:none;
+}
+.hero::after{
+  content:""; position:absolute; width:760px; height:760px; right:-180px; top:-320px;
+  background:radial-gradient(circle, rgba(37,99,235,.42), rgba(37,99,235,0) 62%);
+  pointer-events:none;
+}
+.hero-inner{position:relative; z-index:1; display:grid; grid-template-columns:1.06fr .94fr; gap:64px; align-items:center}
+.hero-badge{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:7px 14px 7px 10px; border-radius:999px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+  font-size:13px; font-weight:500; color:#CBD5E1;
+}
+.hero-badge i{width:7px; height:7px; border-radius:50%; background:#60A5FA; box-shadow:0 0 0 4px rgba(96,165,250,.18)}
+.hero h1{
+  font-size:clamp(36px,4.6vw,58px); line-height:1.2; letter-spacing:-.045em; font-weight:700;
+  margin:26px 0 24px;
+}
+.hero h1 .accent{
+  background:linear-gradient(100deg,#60A5FA,#93C5FD 55%,#BFDBFE);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero-lead{color:#CBD5E1; font-size:17.5px; line-height:1.8; max-width:520px}
+.hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:36px}
+.hero-note{display:flex; align-items:center; gap:8px; margin-top:22px; color:var(--muted-light); font-size:13.5px}
+.hero-note svg{width:16px; height:16px; flex:none; color:#60A5FA}
+
+/* Hero board card */
+.board{
+  background:#fff; color:var(--navy); border-radius:var(--radius-lg);
+  box-shadow:0 40px 80px -40px rgba(2,6,23,.75), 0 0 0 1px rgba(255,255,255,.06);
+  overflow:hidden;
+  transform:rotate(.6deg);
+}
+.board-head{display:flex; align-items:center; gap:10px; padding:16px 20px; border-bottom:1px solid var(--line); background:var(--slate)}
+.board-head .sheet-ico{width:22px; height:22px; flex:none}
+.board-head strong{font-size:14px; font-weight:600; letter-spacing:-.01em}
+.board-head em{margin-left:auto; font-style:normal; font-size:11px; font-weight:600; color:var(--accent); background:var(--accent-soft); padding:4px 9px; border-radius:999px}
+.board-rows{padding:6px 20px 18px}
+.board-row{display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px; padding:13px 0; border-bottom:1px dashed var(--line)}
+.board-row:last-child{border-bottom:0}
+.board-row .lbl{font-size:14px; font-weight:500}
+.board-row .lbl small{display:block; color:var(--muted); font-size:12px; font-weight:400; margin-top:2px}
+.pill{font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:999px; white-space:nowrap}
+.pill--done{color:#047857; background:#ECFDF5}
+.pill--live{color:var(--accent-dark); background:var(--accent-soft)}
+.pill--wait{color:#475569; background:var(--slate-2)}
+.board-foot{display:flex; align-items:center; gap:8px; padding:12px 20px; background:var(--slate); border-top:1px solid var(--line); font-size:12px; color:var(--muted)}
+.board-foot svg{width:15px; height:15px; color:var(--muted)}
+
+/* trust strip */
+.trust-strip{border-top:1px solid rgba(255,255,255,.1); margin-top:76px; padding-top:26px; display:flex; flex-wrap:wrap; gap:12px 40px; align-items:center}
+.trust-strip span{display:inline-flex; align-items:center; gap:9px; color:#94A3B8; font-size:13.5px}
+.trust-strip svg{width:16px; height:16px; color:#60A5FA; flex:none}
+
+/* =========================================================
+   5. Services
+   ========================================================= */
+.cards{display:grid; grid-template-columns:repeat(2,1fr); gap:22px}
+.card{
+  position:relative; background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg);
+  padding:34px 32px 32px; transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+}
+.card:hover{transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:var(--accent-line)}
+.card-num{position:absolute; top:26px; right:28px; font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--line-strong)}
+.card-ico{
+  width:52px; height:52px; border-radius:14px; display:grid; place-items:center;
+  background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-line); margin-bottom:22px;
+}
+.card-ico svg{width:24px; height:24px}
+.card h3{font-size:20px; font-weight:700; letter-spacing:-.025em; margin-bottom:10px}
+.card p{color:var(--muted); font-size:15px; line-height:1.75}
+.card ul{margin-top:20px; display:grid; gap:9px; padding-top:20px; border-top:1px solid var(--line)}
+.card li{display:flex; gap:9px; font-size:14px; color:var(--navy-2); line-height:1.6}
+.card li svg{width:16px; height:16px; flex:none; color:var(--accent); margin-top:3px}
+
+/* =========================================================
+   6. Process
+   ========================================================= */
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; align-items:stretch}
+.step{position:relative; padding:0 26px 0 0; display:flex; flex-direction:column}
+.step + .step{padding-left:26px}
+.step::before{
+  content:""; position:absolute; top:19px; left:0; right:0; height:1px; background:var(--line);
+}
+.step:first-child::before{left:20px}
+.step:last-child::before{right:calc(100% - 20px)}
+.step-dot{
+  position:relative; z-index:1; width:40px; height:40px; border-radius:12px;
+  display:grid; place-items:center; background:#fff; border:1px solid var(--line);
+  font-size:13px; font-weight:700; color:var(--accent); margin-bottom:24px;
+  transition:border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.step:hover .step-dot{border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft)}
+.step h3{font-size:17px; font-weight:700; letter-spacing:-.02em; margin-bottom:8px}
+.step p{color:var(--muted); font-size:14.5px; line-height:1.7; margin-bottom:16px}
+.step .step-tag{display:inline-block; margin-top:auto; padding-top:0; font-size:11.5px; font-weight:600; color:var(--muted); background:var(--slate-2); padding:4px 9px; border-radius:6px; align-self:flex-start}
+
+/* =========================================================
+   7. Reporting
+   ========================================================= */
+.report-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center}
+.sheet{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-md); overflow:hidden;
+}
+.sheet-bar{display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--line); background:var(--slate)}
+.sheet-bar .dot{width:9px; height:9px; border-radius:50%; background:var(--line-strong)}
+.sheet-bar .name{margin-left:6px; font-size:12px; font-weight:600; color:var(--navy-2)}
+.sheet-bar .tag{margin-left:auto; font-size:10.5px; font-weight:700; letter-spacing:.06em; color:var(--muted); background:#fff; border:1px solid var(--line); padding:2px 7px; border-radius:5px}
+.sheet-scroll{overflow-x:auto}
+table{border-collapse:collapse; width:100%; min-width:420px; font-size:12.5px}
+th,td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); white-space:nowrap}
+th{background:var(--slate); color:var(--muted); font-weight:600; font-size:11.5px; letter-spacing:.02em}
+td{color:var(--navy-2)}
+td.num{font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.chip{font-size:10.5px; font-weight:600; padding:2px 8px; border-radius:999px}
+.chip--on{color:#047857; background:#ECFDF5}
+.chip--ing{color:var(--accent-dark); background:var(--accent-soft)}
+.sheet-note{padding:10px 16px; background:var(--slate); border-top:1px solid var(--line); font-size:11px; color:var(--muted)}
+
+.report-list{display:grid; gap:26px; margin-top:32px}
+.report-item{display:flex; gap:16px}
+.report-item .ico{width:38px; height:38px; border-radius:10px; background:#fff; border:1px solid var(--line); display:grid; place-items:center; flex:none; color:var(--accent)}
+.report-item .ico svg{width:18px; height:18px}
+.report-item h3{font-size:16px; font-weight:700; letter-spacing:-.02em; margin-bottom:4px}
+.report-item p{font-size:14.5px; color:var(--muted); line-height:1.7}
+
+/* =========================================================
+   8. Principles
+   ========================================================= */
+.principles{background:var(--navy); color:#fff; border-radius:var(--radius-xl); padding:56px; position:relative; overflow:hidden}
+.principles::after{
+  content:""; position:absolute; right:-160px; bottom:-220px; width:520px; height:520px;
+  background:radial-gradient(circle, rgba(37,99,235,.35), rgba(37,99,235,0) 65%);
+}
+.principles h2{font-size:clamp(26px,3vw,36px); line-height:1.3; letter-spacing:-.035em; font-weight:700; margin:14px 0 14px; max-width:560px}
+.principles .lead{color:#CBD5E1; font-size:16px; max-width:560px}
+.principles .eyebrow{color:#93C5FD}
+.principles .eyebrow::before{background:#93C5FD}
+.principle-grid{position:relative; z-index:1; display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:40px}
+.principle{
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:var(--radius);
+  padding:22px 24px; display:flex; gap:14px; transition:background-color .25s var(--ease), border-color .25s var(--ease);
+}
+.principle:hover{background:rgba(255,255,255,.08); border-color:rgba(147,197,253,.4)}
+.principle .ico{width:30px; height:30px; flex:none; border-radius:8px; background:rgba(96,165,250,.16); display:grid; place-items:center; color:#BFDBFE}
+.principle .ico svg{width:16px; height:16px}
+.principle strong{display:block; font-size:15px; font-weight:600; margin-bottom:4px; letter-spacing:-.01em}
+.principle p{font-size:13.5px; color:#CBD5E1; line-height:1.65}
+
+/* =========================================================
+   9. FAQ
+   ========================================================= */
+.faq{max-width:840px; margin-inline:auto; border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  display:flex; align-items:center; gap:16px; padding:24px 4px; cursor:pointer; list-style:none;
+  font-size:16.5px; font-weight:600; letter-spacing:-.02em;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{font-size:12px; font-weight:700; color:var(--accent); flex:none; margin-top:1px}
+.faq summary .chev{margin-left:auto; width:18px; height:18px; flex:none; color:var(--muted); transition:transform .25s var(--ease)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .answer{padding:0 4px 26px 34px; color:var(--muted); font-size:15px; line-height:1.8; max-width:720px}
+.faq .answer strong{color:var(--navy); font-weight:600}
+.faq .answer a{color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:2px}
+
+/* =========================================================
+   10. Contact / form
+   ========================================================= */
+.contact{background:var(--slate); border-top:1px solid var(--line); position:relative; overflow:hidden}
+.contact-grid{display:grid; grid-template-columns:380px 1fr; gap:64px; align-items:start}
+.contact-aside{position:sticky; top:calc(var(--header-h) + 24px)}
+.contact-aside h2{font-size:clamp(28px,3vw,36px); line-height:1.3; letter-spacing:-.035em; margin:16px 0 16px}
+.contact-aside p{color:var(--muted); font-size:15.5px; line-height:1.8}
+.contact-points{margin-top:34px; display:grid; gap:18px}
+.contact-points li{display:flex; gap:12px; font-size:14.5px; color:var(--navy-2)}
+.contact-points svg{width:18px; height:18px; flex:none; color:var(--accent); margin-top:3px}
+.contact-points small{display:block; color:var(--muted); font-size:13px; margin-top:2px}
+
+.form-card{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius-xl);
+  padding:44px; box-shadow:var(--shadow-md);
+}
+.form-title{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:6px}
+.form-title h3{font-size:20px; font-weight:700; letter-spacing:-.025em}
+.form-title span{font-size:12.5px; color:var(--muted)}
+.form-hint{font-size:13px; color:var(--muted); margin-bottom:30px}
+.req{color:var(--accent); margin-left:2px}
+.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px 18px}
+.field{display:flex; flex-direction:column; gap:8px; min-width:0}
+.field--full{grid-column:1 / -1}
+.field label{font-size:13.5px; font-weight:600; color:var(--navy-2); letter-spacing:-.01em}
+.field label .opt{font-weight:400; color:var(--muted-light); font-size:12px; margin-left:4px}
+.input, .select, .textarea{
+  width:100%; background:#fff; border:1px solid var(--line-strong); border-radius:var(--radius-sm);
+  padding:13px 14px; font-size:15px; color:var(--navy); transition:border-color .18s var(--ease), box-shadow .18s var(--ease), background-color .18s;
+  appearance:none;
+}
+.input::placeholder, .textarea::placeholder{color:#A3AEBF}
+.input:hover, .select:hover, .textarea:hover{border-color:#B3C0D1}
+.input:focus, .select:focus, .textarea:focus{
+  outline:none; border-color:var(--accent); box-shadow:0 0 0 4px rgba(37,99,235,.12);
+}
+.textarea{min-height:118px; resize:vertical; line-height:1.65}
+.select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center; padding-right:40px; cursor:pointer;
+}
+.field .error-msg{display:none; font-size:12.5px; color:#DC2626; line-height:1.4}
+.field.has-error .input, .field.has-error .select, .field.has-error .textarea, .field.has-error .choice-card{border-color:#F87171; background:#FEF2F2}
+.field.has-error .input:focus, .field.has-error .select:focus, .field.has-error .textarea:focus{border-color:#EF4444; box-shadow:0 0 0 4px rgba(239,68,68,.14)}
+.field.has-error .error-msg{display:block}
+
+/* service choices */
+.choices{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; grid-column:1 / -1; margin-top:2px}
+.choice{position:relative; display:block}
+.choice input{position:absolute; opacity:0; width:1px; height:1px; margin:0}
+.choice-card{
+  display:flex; flex-direction:column; gap:3px; height:100%;
+  border:1px solid var(--line-strong); border-radius:var(--radius-sm); padding:13px 15px;
+  cursor:pointer; transition:border-color .18s var(--ease), background-color .18s var(--ease), box-shadow .18s;
+}
+.choice-card strong{font-size:14.5px; font-weight:600; letter-spacing:-.01em}
+.choice-card span{font-size:12px; color:var(--muted); line-height:1.45}
+.choice:hover .choice-card{border-color:#B3C0D1; background:var(--slate)}
+.choice input:checked + .choice-card{border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.choice input:focus-visible + .choice-card{outline:2px solid var(--accent); outline-offset:3px}
+
+/* consent */
+.consent-row{display:flex; gap:12px; align-items:flex-start; grid-column:1 / -1; margin-top:4px}
+.checkbox{position:relative; display:inline-flex; flex:none; margin-top:2px; cursor:pointer}
+.checkbox input{position:absolute; opacity:0; width:20px; height:20px; margin:0; cursor:pointer; z-index:1}
+.checkbox .box svg{pointer-events:none}
+.checkbox .box{
+  width:20px; height:20px; border-radius:6px; border:1.5px solid var(--line-strong); background:#fff;
+  display:grid; place-items:center; transition:border-color .18s, background-color .18s;
+}
+.checkbox .box svg{width:12px; height:12px; color:#fff; opacity:0; transform:scale(.6); transition:opacity .18s, transform .18s var(--ease)}
+.checkbox input:checked + .box{background:var(--accent); border-color:var(--accent)}
+.checkbox input:checked + .box svg{opacity:1; transform:none}
+.checkbox input:focus-visible + .box{outline:2px solid var(--accent); outline-offset:3px}
+.consent-text{font-size:13.5px; color:var(--navy-2); line-height:1.65}
+.consent-text strong{font-weight:600}
+.link-btn{color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:2px; font-size:13.5px; padding:0}
+.link-btn:hover{color:var(--accent-dark)}
+.consent-error{grid-column:1 / -1; display:none; font-size:12.5px; color:#DC2626; margin-top:-8px}
+.consent-error.show{display:block}
+
+.form-actions{grid-column:1 / -1; display:flex; align-items:center; gap:16px; margin-top:12px}
+.form-actions .btn{min-width:200px}
+.form-actions .btn[disabled]{opacity:.7; cursor:progress; transform:none}
+.form-foot{grid-column:1 / -1; font-size:12px; color:var(--muted-light); line-height:1.6; margin-top:2px}
+.spinner{width:16px; height:16px; border-radius:50%; border:2px solid rgba(255,255,255,.4); border-top-color:#fff; animation:spin .7s linear infinite; display:none}
+.btn.is-loading .spinner{display:block}
+.btn.is-loading .btn-label{opacity:.85}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* =========================================================
+   11. Modal & toast
+   ========================================================= */
+.modal{
+  position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:24px;
+  background:rgba(15,23,42,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  opacity:0; visibility:hidden; transition:opacity .25s var(--ease), visibility .25s;
+}
+.modal.is-open{opacity:1; visibility:visible}
+.modal-card{
+  width:min(520px, 100%); max-height:min(88vh, 760px); overflow:auto;
+  background:#fff; border-radius:var(--radius-xl); padding:40px;
+  transform:translateY(12px) scale(.98); transition:transform .3s var(--ease);
+  box-shadow:0 40px 90px -30px rgba(2,6,23,.6);
+}
+.modal.is-open .modal-card{transform:none}
+.modal-icon{width:56px; height:56px; border-radius:16px; display:grid; place-items:center; background:#ECFDF5; color:var(--success); margin-bottom:24px}
+.modal-icon svg{width:26px; height:26px}
+.modal h3{font-size:23px; font-weight:700; letter-spacing:-.03em; margin-bottom:10px}
+.modal p{font-size:14.5px; color:var(--muted); line-height:1.75}
+.modal .ref{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; margin:24px 0 4px;
+  padding:14px 16px; border-radius:var(--radius-sm); background:var(--slate); border:1px solid var(--line);
+  font-size:13.5px;
+}
+.modal .ref span{color:var(--muted)}
+.modal .ref strong{font-variant-numeric:tabular-nums; letter-spacing:.06em}
+.modal .modal-note{font-size:12px; color:var(--muted-light); margin-top:10px; line-height:1.6}
+.modal-actions{display:flex; gap:10px; margin-top:28px}
+.modal-actions .btn{flex:1; height:48px}
+.modal-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px}
+.modal-close{width:36px; height:36px; border-radius:10px; display:grid; place-items:center; color:var(--muted); flex:none; margin:-6px -6px 0 0}
+.modal-close:hover{background:var(--slate-2); color:var(--navy)}
+.modal-close svg{width:18px; height:18px}
+.policy{font-size:13.5px; color:var(--navy-2); line-height:1.8}
+.policy h4{font-size:14.5px; font-weight:700; margin:22px 0 8px}
+.policy h4:first-of-type{margin-top:18px}
+.policy ul{list-style:disc; padding-left:18px; display:grid; gap:4px; color:var(--muted)}
+.policy p{color:var(--navy-2)}
+
+.toast{
+  position:fixed; left:50%; bottom:28px; transform:translate(-50%, 16px); z-index:300;
+  display:flex; align-items:center; gap:10px;
+  background:var(--navy); color:#fff; padding:13px 20px; border-radius:12px;
+  font-size:14px; font-weight:500; box-shadow:var(--shadow-lg);
+  opacity:0; visibility:hidden; transition:opacity .25s var(--ease), transform .3s var(--ease), visibility .25s;
+  max-width:calc(100% - 32px);
+}
+.toast.is-open{opacity:1; visibility:visible; transform:translate(-50%, 0)}
+.toast svg{width:18px; height:18px; flex:none; color:#FCA5A5}
+
+/* =========================================================
+   12. Footer
+   ========================================================= */
+.site-footer{background:var(--navy); color:#94A3B8; padding:56px 0 40px}
+.footer-top{display:flex; flex-wrap:wrap; gap:32px; justify-content:space-between; align-items:flex-start; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.1)}
+.site-footer .brand{color:#fff}
+.site-footer .brand small{color:#64748B}
+.footer-desc{max-width:340px; font-size:13.5px; line-height:1.75; margin-top:16px; color:#94A3B8}
+.footer-nav{display:flex; gap:48px; flex-wrap:wrap}
+.footer-col h4{font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#64748B; margin-bottom:14px}
+.footer-col a, .footer-col span{display:block; font-size:14px; color:#CBD5E1; margin-bottom:10px; transition:color .18s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{padding-top:28px; display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; font-size:12.5px; color:#64748B}
+.footer-bottom .biz{display:flex; flex-wrap:wrap; gap:6px 16px}
+.footer-bottom button{color:#94A3B8; font-size:12.5px; text-decoration:underline; text-underline-offset:2px}
+.footer-bottom button:hover{color:#fff}
+
+/* =========================================================
+   12-1. About
+   ========================================================= */
+.about-grid{display:grid; grid-template-columns:1.12fr .88fr; gap:64px; align-items:start}
+.about-grid h2{font-size:clamp(28px,3.4vw,40px); line-height:1.3; letter-spacing:-.035em; font-weight:700; margin:16px 0 22px}
+.about-grid p{color:var(--muted); font-size:16px; line-height:1.82; margin-bottom:14px}
+.about-grid .about-lead{color:var(--navy-2); font-size:17px; line-height:1.8}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px; padding-top:28px; border-top:1px solid var(--line)}
+.stat strong{display:block; font-size:19px; font-weight:700; letter-spacing:-.03em; color:var(--navy)}
+.stat span{display:block; font-size:13px; color:var(--muted); margin-top:4px}
+.profile-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg); padding:34px 32px; box-shadow:var(--shadow-sm)}
+.profile-card h3{font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-light); padding-bottom:18px; border-bottom:1px solid var(--line)}
+.profile-card dl{margin:0; padding-top:20px; display:grid; gap:16px}
+.profile-card dl > div{display:grid; grid-template-columns:78px 1fr; gap:14px; align-items:start}
+.profile-card dt{font-size:13px; font-weight:500; color:var(--muted); padding-top:1px}
+.profile-card dd{margin:0; font-size:14.5px; font-weight:500; line-height:1.62; color:var(--navy-2); overflow-wrap:anywhere}
+.profile-card dd a{transition:color .18s}
+.profile-card dd a:hover{color:var(--accent)}
+
+/* =========================================================
+   12-2. Strengths
+   ========================================================= */
+.cards--3{grid-template-columns:repeat(3,1fr); gap:20px}
+.cards--3 .card{padding:30px 26px}
+.cards--3 .card h3{font-size:18px; margin-bottom:8px}
+.cards--3 .card p{font-size:14.5px}
+.cards--3 .card-ico{width:46px; height:46px; margin-bottom:18px; border-radius:12px}
+.cards--3 .card-ico svg{width:22px; height:22px}
+
+/* =========================================================
+   12-3. Direct contact
+   ========================================================= */
+.direct{display:grid; gap:10px; margin-top:30px}
+.direct a, .direct .row{
+  display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--line);
+  border-radius:12px; padding:14px 16px; font-size:14.5px; font-weight:600; color:var(--navy);
+  transition:border-color .18s var(--ease), box-shadow .2s var(--ease), transform .2s var(--ease);
+}
+.direct a:hover{border-color:var(--accent); box-shadow:0 10px 22px -16px rgba(37,99,235,.8); transform:translateY(-1px)}
+.direct a:focus-visible{outline-offset:3px}
+.direct svg{width:18px; height:18px; flex:none; color:var(--accent)}
+.direct small{display:block; font-size:12px; font-weight:500; color:var(--muted); margin-top:2px; letter-spacing:0}
+.direct .txt{min-width:0; overflow-wrap:anywhere}
+
+/* =========================================================
+   13. Responsive
+   ========================================================= */
+@media (max-width:1080px){
+  .hero-inner{grid-template-columns:1fr; gap:48px}
+  .hero-lead{max-width:none}
+  .board{max-width:520px}
+  .report-grid{gap:44px}
+  .contact-grid{grid-template-columns:1fr; gap:40px}
+  .contact-aside{position:static}
+  .about-grid{grid-template-columns:1fr; gap:40px}
+  .profile-card{max-width:560px}
+}
+@media (max-width:900px){
+  .nav-desktop{display:none}
+  .header-cta .btn--ghost{display:none}
+  .nav-toggle{display:inline-flex}
+  .section{padding:84px 0}
+  .steps{grid-template-columns:repeat(2,1fr); gap:40px 0}
+  .step, .step + .step{padding-left:0; padding-right:24px}
+  .step::before{display:none}
+  .report-grid{grid-template-columns:1fr}
+  .principles{padding:40px 28px; border-radius:var(--radius-lg)}
+  .principle-grid{grid-template-columns:1fr}
+  .cards--3{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .container{width:calc(100% - 40px)}
+  .header-inner{width:calc(100% - 40px)}
+  :root{--header-h:64px}
+  .header-cta .btn{height:40px; padding:0 15px; font-size:13.5px}
+  .hero{padding:calc(var(--header-h) + 56px) 0 72px}
+  .hero h1{margin:22px 0 20px}
+  .hero-actions .btn{flex:1 1 100%}
+  .hero-note{font-size:12.5px; align-items:flex-start}
+  .trust-strip{margin-top:52px; gap:12px 24px}
+  .section{padding:72px 0}
+  .section-head{margin-bottom:36px}
+  .cards{grid-template-columns:1fr}
+  .card{padding:28px 24px}
+  .cards--3 .card{padding:26px 22px}
+  .stats{grid-template-columns:1fr; gap:14px; margin-top:28px; padding-top:24px}
+  .stat{display:flex; align-items:baseline; gap:10px; justify-content:space-between}
+  .stat strong{font-size:17px}
+  .stat span{margin-top:0; font-size:12.5px}
+  .profile-card{padding:26px 22px}
+  .profile-card dl > div{grid-template-columns:72px 1fr; gap:10px}
+  .steps{grid-template-columns:1fr; gap:32px}
+  .step{padding-right:0; padding-bottom:0}
+  .form-card{padding:28px 22px; border-radius:var(--radius-lg)}
+  .form-grid{grid-template-columns:1fr; gap:18px}
+  .choices{grid-template-columns:1fr}
+  .form-actions{flex-direction:column; align-items:stretch}
+  .form-actions .btn{width:100%}
+  .form-title{flex-direction:column; gap:4px; align-items:flex-start}
+  .principles{padding:32px 22px}
+  .principle{padding:18px 18px; gap:12px}
+  .principle strong{font-size:14.5px}
+  .faq summary{font-size:15.5px; padding:20px 0; gap:12px}
+  .faq .answer{padding-left:0; padding-bottom:22px}
+  .modal-card{padding:28px 22px; border-radius:var(--radius-lg)}
+  .modal-actions{flex-direction:column}
+  .footer-nav{gap:32px}
+  .footer-top{gap:28px}
+  .site-footer{padding:44px 0 32px}
+  table{min-width:440px}
+}
+@media (max-width:420px){
+  .hero h1{font-size:31px}
+  .board{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="드림브릭스 홈으로">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#0F172A"/>
+        <rect x="8" y="8" width="12" height="5" rx="1.5" fill="#2563EB"/>
+        <rect x="8" y="15" width="7" height="5" rx="1.5" fill="#FFFFFF"/>
+        <rect x="17" y="15" width="7" height="5" rx="1.5" fill="#60A5FA"/>
+        <rect x="8" y="22" width="16" height="5" rx="1.5" fill="#94A3B8"/>
+      </svg>
+      <span>드림브릭스<small>DreamBricks</small></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="주요 메뉴">
+      <a href="#services">서비스</a>
+      <a href="#process">프로세스</a>
+      <a href="#reporting">리포트</a>
+      <a href="#principles">운영 원칙</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--ghost" href="#contact">상담 안내</a>
+      <a class="btn btn--primary" href="#contact">상담 신청</a>
+      <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav aria-label="모바일 메뉴">
+    <a href="#about">회사 소개 <span>01</span></a>
+    <a href="#services">서비스 <span>02</span></a>
+    <a href="#process">프로세스 <span>03</span></a>
+    <a href="#reporting">리포트 <span>04</span></a>
+    <a href="#principles">운영 원칙 <span>05</span></a>
+    <a href="#faq">FAQ <span>06</span></a>
+  </nav>
+  <a class="btn btn--primary btn--block" href="#contact">상담 신청하기</a>
+  <p class="menu-foot">드림브릭스 · 바이럴 마케팅 실행사<br>dreambricks00@gmail.com</p>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="hero-badge"><i></i> 바이럴 전문 실행사 · 드림브릭스</span>
+      <h1>바이럴은 기획이 아니라,<br><span class="accent">실행에서 갈립니다.</span></h1>
+      <p class="hero-lead">
+        카페 바이럴 기획과 업로드, 댓글 반응 추적, 인플루언서 마케팅, 플레이스·쇼핑 상위노출까지.
+        대형 마케팅 프로젝트와 다양한 장르의 경력을 갖춘 실행사가 직접 맡아 끝까지 책임집니다.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#contact">
+          상담 신청하기
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--light" href="#reporting">리포트 예시 보기</a>
+      </div>
+      <p class="hero-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        대가성 표기 원칙을 지키는 커뮤니티 마케팅만 진행합니다.
+      </p>
+    </div>
+
+    <aside class="board" aria-label="운영 현황 보드 예시">
+      <div class="board-head">
+        <svg class="sheet-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" fill="#0E9F6E"/>
+          <path d="M8 9.5h8M8 13h8M8 16.5h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <strong>바이럴 운영 보드</strong>
+        <em>형식 예시</em>
+      </div>
+      <div class="board-rows">
+        <div class="board-row">
+          <span class="lbl">타겟 · 원고 기획<small>임산부 초기·중기·말기 · 육아 · 미취학맘</small></span>
+          <span class="pill pill--done">완료</span>
+        </div>
+        <div class="board-row">
+          <span class="lbl">채널 업로드<small>카페 게시글 · 인플루언서 발행</small></span>
+          <span class="pill pill--done">완료</span>
+        </div>
+        <div class="board-row">
+          <span class="lbl">댓글 반응 추적<small>키워드 반응 · 이슈 확인</small></span>
+          <span class="pill pill--live">진행 중</span>
+        </div>
+        <div class="board-row">
+          <span class="lbl">주간 리포트 정리<small>시트 업데이트 · 다음 주 제안</small></span>
+          <span class="pill pill--wait">예정</span>
+        </div>
+      </div>
+      <div class="board-foot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg>
+        Google Sheets로 실시간 공유됩니다
+      </div>
+    </aside>
+  </div>
+
+  <div class="container">
+    <div class="trust-strip">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 카페 바이럴 기획 · 업로드</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 댓글 반응 추적</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 인플루언서 · 플레이스</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 구글 시트 실시간 리포트</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <span class="eyebrow">About</span>
+      <h2>바이럴 전문 실행사,<br>드림브릭스입니다.</h2>
+      <p class="about-lead">
+        대형 마케팅 프로젝트 경험과 다양한 장르의 마케팅 경력을 갖춘 실행사입니다.
+        제안서로 끝나는 기획이 아니라, 원고 작성부터 채널 업로드·댓글 반응 추적·리포트까지 직접 실행합니다.
+      </p>
+      <p>
+        카페도, 인플루언서도, 플레이스도 각자 규칙이 다른 공간입니다.
+        드림브릭스는 채널의 규칙을 먼저 읽고, 브랜드가 신뢰를 잃지 않는 방식으로 노출을 만듭니다.
+        진행 상황은 구글 시트로 열어 두기 때문에, 맡기고 나서도 안 보이는 일이 없습니다.
+      </p>
+
+      <div class="stats">
+        <div class="stat"><strong>월 1,000건+</strong><span>콘텐츠 발행</span></div>
+        <div class="stat"><strong>1인 실행사</strong><span>끝까지 밀착 대응</span></div>
+        <div class="stat"><strong>구글 시트</strong><span>실시간 리포트</span></div>
+      </div>
+    </div>
+
+    <aside class="profile-card reveal" aria-label="회사 정보">
+      <h3>Company</h3>
+      <dl>
+        <div><dt>상호</dt><dd>드림브릭스 (DreamBricks)</dd></div>
+        <div><dt>대표</dt><dd>강승모</dd></div>
+        <div><dt>주력 분야</dt><dd>바이럴 마케팅<br>인플루언서 마케팅<br>플레이스 &amp; 쇼핑 상위노출</dd></div>
+        <div><dt>웹사이트</dt><dd>DREAMBRICKS.KR</dd></div>
+        <div><dt>이메일</dt><dd><a href="mailto:dreambricks00@gmail.com">dreambricks00@gmail.com</a></dd></div>
+        <div><dt>상담</dt><dd>홈페이지 상담 신청 폼</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services</span>
+      <h2>바이럴에 필요한 네 가지를,<br>한 사람이 끝까지 실행합니다.</h2>
+      <p>기획만 하고 끝나는 일은 하지 않습니다. 원고를 쓰고, 업로드하고, 반응을 확인하고, 숫자로 남기는 데까지가 드림브릭스의 일입니다.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal">
+        <span class="card-num">01</span>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/></svg>
+        </div>
+        <h3>카페 바이럴 기획 &amp; 콘텐츠 운영</h3>
+        <p>임산부 초기·중기·말기, 육아, 미취학맘처럼 타겟의 상황에 맞춰 원고를 기획하고, 채널 성격에 맞는 게시글로 운영합니다.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 타겟 상황별 원고 기획</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 카페 성향·게시판 규칙 확인</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 브랜드 검수 후 업로드</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <span class="card-num">02</span>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 7h6v6"/></svg>
+        </div>
+        <h3>댓글 추적 &amp; 반응 모니터링</h3>
+        <p>게시글과 댓글이 어떻게 다뤄지는지 키워드 단위로 확인합니다. 반응이 좋은 흐름은 살리고, 문제가 보이면 바로 알립니다.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 키워드·게시물 반응 추적</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 댓글 흐름·이슈 모니터링</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 문제 발생 시 빠른 대처</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <span class="card-num">03</span>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>인플루언서 마케팅</h3>
+        <p>브랜드와 타겟이 맞는 인플루언서를 연결하고, 가이드 전달부터 원고 검수, 발행 확인까지 관리합니다.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 타겟·카테고리별 인플루언서 매칭</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 가이드 전달 · 원고 검수</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 발행 링크 · 결과 취합</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <span class="card-num">04</span>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </div>
+        <h3>플레이스 &amp; 쇼핑 상위노출</h3>
+        <p>네이버 플레이스와 쇼핑에서 찾는 사람에게 먼저 보이도록, 키워드와 콘텐츠를 정리하고 순위를 추적합니다.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 핵심 키워드 · 카테고리 점검</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 플레이스 · 스토어 콘텐츠 정비</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> 노출 순위 추적 · 리포트</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRENGTHS ============ -->
+<section class="section section--slate" id="strengths">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why DreamBricks</span>
+      <h2>맡긴 일이 굴러가게 하는<br>세 가지 이유</h2>
+      <p>바이럴은 한 건 올리고 끝나는 일이 아닙니다. 계속 돼야 결과가 납니다.</p>
+    </div>
+
+    <div class="cards cards--3">
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg>
+        </div>
+        <h3>구글 시트 실시간 리포트</h3>
+        <p>한눈에 보기 편한 바이럴 보고서를 구글 시트로 공유합니다. 게시 링크와 반응이 바로 쌓여, 진행 상황을 따로 묻지 않아도 됩니다.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+        </div>
+        <h3>빠른 응답과 밀착 대응</h3>
+        <p>문제가 생기면 바로 확인하고 대처합니다. 평일 저녁, 주말, 늦은 밤에도 소통이 닿는 실행사입니다.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V11M12 21V4M18 21v-7"/></svg>
+        </div>
+        <h3>대형 프로젝트 · 다양한 업종 경험</h3>
+        <p>규모가 큰 마케팅 프로젝트에서 쌓은 운영 방식으로 움직입니다. 업종이 바뀌어도 채널을 다시 읽고 원고를 새로 설계합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section section--slate" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Process</span>
+      <h2>네 단계로, 매주 같은 리듬을 만듭니다.</h2>
+      <p>시작할 때 정한 기준이 끝까지 유지되도록, 단계마다 확인할 것을 명확히 둡니다.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-dot">01</div>
+        <h3>사전 진단</h3>
+        <p>브랜드와 제품, 경쟁 상황을 확인하고 목표를 숫자로 정리합니다. 활동 가능한 카페와 게시판 규칙도 이 단계에서 확인합니다.</p>
+        <span class="step-tag">목표 · 제약 정리</span>
+      </div>
+      <div class="step reveal">
+        <div class="step-dot">02</div>
+        <h3>카페 · 키워드 설계</h3>
+        <p>카페 성향과 주제 흐름을 분석해 노출할 키워드와 게시판을 고릅니다. 원고 방향과 톤 가이드를 함께 만듭니다.</p>
+        <span class="step-tag">타겟 · 원고 설계</span>
+      </div>
+      <div class="step reveal">
+        <div class="step-dot">03</div>
+        <h3>검수 · 발행</h3>
+        <p>원고는 브랜드 확인을 거친 뒤 발행합니다. 광고성 콘텐츠에는 대가성 표기를 명시하고, 발행 링크를 즉시 공유합니다.</p>
+        <span class="step-tag">브랜드 확인 후 발행</span>
+      </div>
+      <div class="step reveal">
+        <div class="step-dot">04</div>
+        <h3>추적 · 리포트</h3>
+        <p>노출과 반응을 추적해 시트에 기록하고, 매주 요약과 다음 주 제안을 전달합니다. 지표 정의도 함께 문서화합니다.</p>
+        <span class="step-tag">주간 리포트</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPORTING ============ -->
+<section class="section" id="reporting">
+  <div class="container report-grid">
+    <div class="sheet reveal" aria-label="리포트 형식 예시">
+      <div class="sheet-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="name">운영 리포트 · 브랜드 A</span>
+        <span class="tag">형식 예시</span>
+      </div>
+      <div class="sheet-scroll">
+        <table>
+          <thead>
+            <tr><th>구분</th><th>채널</th><th>게시 링크</th><th>노출</th><th>반응</th><th>상태</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>게시물</td><td>맘카페</td><td>link #01</td><td class="num">확인</td><td class="num">기록</td><td><span class="chip chip--on">정상</span></td></tr>
+            <tr><td>게시물</td><td>지역 카페</td><td>link #02</td><td class="num">확인</td><td class="num">기록</td><td><span class="chip chip--on">정상</span></td></tr>
+            <tr><td>댓글</td><td>맘카페</td><td>link #03</td><td class="num">확인</td><td class="num">기록</td><td><span class="chip chip--ing">확인 중</span></td></tr>
+            <tr><td>댓글</td><td>관심사 카페</td><td>link #04</td><td class="num">확인</td><td class="num">기록</td><td><span class="chip chip--on">정상</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sheet-note">※ 실제 운영 시 브랜드별 시트로 공유되며, 위 화면은 형식만 보여주는 예시입니다.</div>
+    </div>
+
+    <div class="reveal">
+      <span class="eyebrow">Reporting</span>
+      <h2 style="font-size:clamp(28px,3.2vw,38px); line-height:1.3; letter-spacing:-.035em; margin:16px 0 16px;">
+        결과는 감이 아니라<br>기록으로 확인하세요.
+      </h2>
+      <p style="color:var(--muted); font-size:16px; line-height:1.8;">
+        진행한 일은 모두 남깁니다. 브랜드가 직접 열어 보고 판단할 수 있도록, 같은 기준의 시트를 처음부터 공유합니다.
+      </p>
+
+      <ul class="report-list">
+        <li class="report-item">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span>
+          <div>
+            <h3>게시 링크 전부 공개</h3>
+            <p>어디에 무엇이 올라갔는지 링크로 바로 확인할 수 있습니다.</p>
+          </div>
+        </li>
+        <li class="report-item">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+          <div>
+            <h3>지표 정의를 먼저 합의</h3>
+            <p>‘노출’, ‘반응’을 어떻게 셀지 시작 전에 정하고, 같은 기준으로 기록합니다.</p>
+          </div>
+        </li>
+        <li class="report-item">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
+          <div>
+            <h3>주간 요약과 다음 제안</h3>
+            <p>숫자만 넘기지 않고, 다음 주에 무엇을 바꿀지 함께 정리해 드립니다.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRINCIPLES ============ -->
+<section class="section section--tight" id="principles">
+  <div class="container">
+    <div class="principles reveal">
+      <span class="eyebrow">Our Principles</span>
+      <h2>커뮤니티를 속이지 않는 마케팅을 합니다.</h2>
+      <p class="lead">카페는 사람들이 서로의 경험을 믿고 묻는 공간입니다. 그 신뢰를 빌려 쓰는 일에는 반드시 지켜야 할 선이 있습니다.</p>
+
+      <div class="principle-grid">
+        <div class="principle">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+          <div><strong>광고에는 대가성 표기를 명시합니다</strong><p>브랜드의 요청으로 작성·게시된 글과 댓글에는 광고 표기를 분명히 남깁니다.</p></div>
+        </div>
+        <div class="principle">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+          <div><strong>실제 이용자로 오인되게 하지 않습니다</strong><p>일반 사용자 행세를 위한 대리 작성이나 다중 계정 운영은 하지 않습니다.</p></div>
+        </div>
+        <div class="principle">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+          <div><strong>카페 규칙을 먼저 확인합니다</strong><p>광고를 허용하지 않는 게시판에는 제안하지 않습니다. 운영 정책이 우선입니다.</p></div>
+        </div>
+        <div class="principle">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+          <div><strong>지표와 결과를 있는 그대로 보고합니다</strong><p>잘된 것과 아쉬운 것을 함께 적습니다. 숫자를 부풀리지 않습니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--slate" id="faq">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>상담 전에 자주 묻는 것들</h2>
+      <p>더 궁금한 점은 아래 신청 폼의 문의 내용에 적어 주세요. 상담 때 함께 정리해 드립니다.</p>
+    </div>
+
+    <div class="faq reveal">
+      <details>
+        <summary><span class="q">Q1</span> 어떤 카페에 적합한가요?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="answer">육아·생활·지역·관심사처럼 <strong>구매 전에 정보를 찾는 사람들이 모이는 카페</strong>에 적합합니다. 반대로 광고를 명시적으로 금지하는 게시판이나, 제품 언급 자체가 규칙 위반인 공간은 제안드리지 않습니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q2</span> 원고는 누가 작성하나요?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="answer">드림브릭스가 카페 성향에 맞춰 기획하고, <strong>브랜드 담당자의 확인을 거친 뒤</strong> 발행합니다. 제품의 효능·성분처럼 사실 확인이 필요한 문장은 브랜드가 제공한 자료 범위 안에서만 씁니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q3</span> 최소 진행 기간과 단위는 어떻게 되나요?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="answer">기본은 <strong>월 단위 운영</strong>입니다. 카페는 한두 건으로 반응을 판단하기 어렵기 때문에, 최소 한 달의 흐름을 보고 기준을 잡는 편을 권합니다. 예산과 목표에 따라 건수와 채널 수를 조정합니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q4</span> 단가는 어떻게 정해지나요?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="answer">단가를 미리 고정해 두기보다, <strong>견적은 채널·물량·기획 범위에 따라 맞춤 안내드립니다.</strong> 상담 신청에 예상 채널과 대략의 물량을 적어 주시면 총액 기준으로 정리해 드립니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q5</span> 리포트는 어떻게 받아보나요?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="answer">시작과 동시에 <strong>구글 시트 링크</strong>를 공유드리고, 게시가 있을 때마다 기록이 쌓입니다. 매주 한 번은 요약과 다음 주 제안을 정리해 전달합니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q6</span> 광고 표기는 어떻게 하나요?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="answer">게시물과 댓글 모두 <strong>브랜드로부터 대가를 받고 작성되었다는 사실이 드러나도록</strong> 표기합니다. 카페가 정한 표기 방식이 있으면 그 방식을 따릅니다. 표기를 빼는 조건의 진행은 하지 않습니다.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-aside reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>브랜드에 맞는 운영안을<br>먼저 들어보세요.</h2>
+      <p>아래 상담 신청 폼에 내용을 남기시거나 이메일로 바로 연락 주셔도 됩니다. 상담 단계에서 계약이나 비용이 발생하지 않습니다.</p>
+
+      <ul class="contact-points">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/></svg>
+          <div>상담 채널<small>홈페이지 신청 폼 · 이메일</small></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div>진행 순서<small>접수 → 내용 확인 → 운영안 · 견적 안내</small></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+          <div>정보 보호<small>남겨 주신 정보는 상담 목적으로만 사용합니다.</small></div>
+        </li>
+      </ul>
+
+      <div class="direct">
+        <a href="#applyForm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/></svg>
+          <span class="txt">상담 신청 폼<small>아래 신청서 작성 · 영업일 기준 순차 회신</small></span>
+        </a>
+        <a href="mailto:dreambricks00@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+          <span class="txt">이메일<small>dreambricks00@gmail.com</small></span>
+        </a>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span class="txt">오피스<small>경기 광명시 신기로 21 GS steel Tower 1103~1109호</small></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card reveal">
+      <div class="form-title">
+        <h3>상담 신청</h3>
+        <span><span class="req">*</span> 표시는 필수 항목입니다.</span>
+      </div>
+      <p class="form-hint">영업일 기준으로 확인 후 순차 연락드립니다.</p>
+
+      <form id="applyForm" class="form-grid" novalidate>
+        <div class="field">
+          <label for="company">브랜드 / 회사명 <span class="req">*</span></label>
+          <input class="input" id="company" name="company" type="text" placeholder="예) 브랜드명 · 회사명" autocomplete="organization" required>
+          <span class="error-msg" data-error-for="company"></span>
+        </div>
+
+        <div class="field">
+          <label for="manager">담당자명 <span class="req">*</span></label>
+          <input class="input" id="manager" name="manager" type="text" placeholder="예) 김드림" autocomplete="name" required>
+          <span class="error-msg" data-error-for="manager"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">연락처 <span class="req">*</span></label>
+          <input class="input" id="phone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" required>
+          <span class="error-msg" data-error-for="phone"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">이메일 <span class="req">*</span></label>
+          <input class="input" id="email" name="email" type="email" inputmode="email" placeholder="name@brand.co.kr" autocomplete="email" required>
+          <span class="error-msg" data-error-for="email"></span>
+        </div>
+
+        <div class="field field--full">
+          <label id="serviceLabel">희망 서비스 <span class="req">*</span></label>
+          <div class="choices" role="radiogroup" aria-labelledby="serviceLabel">
+            <label class="choice">
+              <input type="radio" name="service" value="바이럴 기획" required>
+              <span class="choice-card"><strong>바이럴 기획</strong><span>원고 작성 · 게시글·댓글 업로드</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="단순 업로드 / 댓글">
+              <span class="choice-card"><strong>단순 업로드 / 댓글</strong><span>원고 없이 업로드만</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="인플루언서 · 상위노출">
+              <span class="choice-card"><strong>인플루언서 · 상위노출</strong><span>인플루언서 · 플레이스·쇼핑</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="통합 패키지 / 기타">
+              <span class="choice-card"><strong>통합 패키지 / 기타</strong><span>여러 채널 묶음 · 그 밖의 문의</span></span>
+            </label>
+          </div>
+          <span class="error-msg" data-error-for="service"></span>
+        </div>
+
+        <div class="field">
+          <label for="budget">월 예상 예산 <span class="opt">(선택)</span></label>
+          <select class="select" id="budget" name="budget">
+            <option value="">선택해 주세요</option>
+            <option value="100만원 미만">100만원 미만</option>
+            <option value="100~300만원">100 ~ 300만원</option>
+            <option value="300~500만원">300 ~ 500만원</option>
+            <option value="500만원 이상">500만원 이상</option>
+            <option value="미정 · 협의">미정 · 협의</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="channel">관심 채널 <span class="opt">(선택)</span></label>
+          <select class="select" id="channel" name="channel">
+            <option value="">선택해 주세요</option>
+            <option value="맘카페 · 육아 카페">맘카페 · 육아 카페</option>
+            <option value="지역 · 생활 카페">지역 · 생활 카페</option>
+            <option value="인플루언서 (SNS)">인플루언서 (SNS)</option>
+            <option value="플레이스 · 쇼핑">플레이스 · 쇼핑</option>
+            <option value="복수 채널">복수 채널</option>
+          </select>
+        </div>
+
+        <div class="field field--full">
+          <label for="message">문의 내용 <span class="req">*</span></label>
+          <textarea class="textarea" id="message" name="message" placeholder="브랜드와 제품, 목표, 현재 진행 중인 마케팅, 궁금한 점을 자유롭게 적어 주세요." required></textarea>
+          <span class="error-msg" data-error-for="message"></span>
+        </div>
+
+        <div class="consent-row">
+          <label class="checkbox" for="consent">
+            <input type="checkbox" id="consent" name="consent" required>
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+          </label>
+          <label class="consent-text" for="consent">
+            <strong>개인정보 수집·이용에 동의합니다.</strong> <span style="color:var(--muted)">(필수)</span><br>
+            수집 항목: 회사명, 담당자명, 연락처, 이메일, 문의 내용 · 이용 목적: 상담 응대 및 안내
+            <button type="button" class="link-btn" data-open-policy>전문 보기</button>
+          </label>
+        </div>
+        <span class="consent-error" id="consentError">개인정보 수집·이용에 동의해 주세요.</span>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary" id="submitBtn">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn-label">상담 신청 보내기</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <span class="form-foot">보내기 전 내용을 다시 확인해 주세요. 접수 후 담당자가 연락드립니다.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="#top" aria-label="드림브릭스 홈으로">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#2563EB"/>
+            <rect x="8" y="8" width="12" height="5" rx="1.5" fill="#FFFFFF"/>
+            <rect x="8" y="15" width="7" height="5" rx="1.5" fill="#BFDBFE"/>
+            <rect x="17" y="15" width="7" height="5" rx="1.5" fill="#60A5FA"/>
+            <rect x="8" y="22" width="16" height="5" rx="1.5" fill="#93C5FD"/>
+          </svg>
+          <span>드림브릭스<small>DreamBricks</small></span>
+        </a>
+        <p class="footer-desc">카페 바이럴 기획부터 업로드, 댓글 반응 추적, 인플루언서·플레이스 노출까지 실행하는 바이럴 전문 실행사입니다.</p>
+      </div>
+
+      <div class="footer-nav">
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#services">카페 바이럴 기획</a>
+          <a href="#services">댓글 반응 추적</a>
+          <a href="#services">인플루언서 마케팅</a>
+          <a href="#services">플레이스 · 상위노출</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#about">회사 소개</a>
+          <a href="#process">운영 프로세스</a>
+          <a href="#reporting">리포트</a>
+          <a href="#principles">운영 원칙</a>
+          <a href="#faq">자주 묻는 질문</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="#contact">상담 신청</a>
+          <a href="mailto:dreambricks00@gmail.com">dreambricks00@gmail.com</a>
+          <span style="max-width:210px; line-height:1.6;">경기 광명시 신기로 21<br>GS steel Tower 1103~1109호</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="biz">
+        <span>상호 드림브릭스</span>
+        <span>대표 강승모</span>
+        <span>경기 광명시 신기로 21 GS steel Tower 1103~1109호</span>
+        <span>이메일 dreambricks00@gmail.com</span>
+        <span>DREAMBRICKS.KR</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:center;">
+        <button type="button" data-open-policy>개인정보 처리방침</button>
+        <span>© 2026 DreamBricks. All rights reserved.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SUCCESS MODAL ============ -->
+<div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+    </div>
+    <h3 id="successTitle">상담 신청이 접수되었습니다</h3>
+    <p>남겨 주신 내용을 확인한 뒤 담당자가 순차적으로 연락드리겠습니다. 상담 단계에서 비용은 발생하지 않습니다.</p>
+    <div class="ref">
+      <span>접수번호</span>
+      <strong id="refNumber">DB-000000</strong>
+    </div>
+    <p class="modal-note" id="deliveryNote" hidden>※ 현재 전송 채널 연결 전이라 이 브라우저에만 임시 저장되었습니다. 실제 접수를 위해서는 담당자에게 내용을 전달해 주세요.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn--ghost" id="copyBtn">신청 내용 복사</button>
+      <button type="button" class="btn btn--primary" data-close-modal>확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ POLICY MODAL ============ -->
+<div class="modal" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="policyTitle">개인정보 수집·이용 동의</h3>
+      <button type="button" class="modal-close" data-close-modal aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="policy">
+      <p>드림브릭스(이하 ‘회사’)는 상담 신청과 관련하여 아래와 같이 개인정보를 수집·이용합니다.</p>
+
+      <h4>1. 수집하는 항목</h4>
+      <ul>
+        <li>필수: 회사명(브랜드명), 담당자명, 연락처, 이메일, 문의 내용</li>
+        <li>선택: 월 예상 예산, 관심 채널</li>
+      </ul>
+
+      <h4>2. 수집·이용 목적</h4>
+      <ul>
+        <li>상담 신청 접수 및 회신</li>
+        <li>운영안·견적 안내 등 상담에 필요한 연락</li>
+      </ul>
+
+      <h4>3. 보유 및 이용 기간</h4>
+      <p>상담이 종료되면 지체 없이 파기합니다. 다만 관련 법령에 따라 보존이 필요한 경우에는 해당 법령이 정한 기간 동안 보관합니다.</p>
+
+      <h4>4. 동의를 거부할 권리</h4>
+      <p>동의를 거부할 수 있으며, 이 경우 상담 신청 접수가 제한됩니다.</p>
+
+      <h4>5. 문의</h4>
+      <p>개인정보 관련 문의는 dreambricks00@gmail.com으로 연락 주시면 됩니다.</p>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn--primary" data-close-modal>확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+  <span id="toastText">필수 항목을 확인해 주세요.</span>
+</div>
+
+<script>
+/* =========================================================================
+   DreamBricks — index.html
+   -------------------------------------------------------------------------
+   [신청 폼 연동 방법]
+   아래 FORM_ENDPOINT 에 웹훅 주소(예: Google Apps Script 웹앱, Formspree,
+   Make/Zapier 웹훅, 자체 API)를 넣으면 신청 내용이 JSON(POST)으로 전송됩니다.
+   비워 두면 전송 없이 브라우저에만 임시 저장되고, 완료 창에 그 사실이
+   안내됩니다. 연동 후에는 안내 문구가 자동으로 사라집니다.
+   ========================================================================= */
+const FORM_ENDPOINT = ""; // 예: "https://script.google.com/macros/s/XXXX/exec"
+
+(function () {
+  "use strict";
+
+  const $  = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  /* ---------------- Header scroll state ---------------- */
+  const header = $("#siteHeader");
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------------- Mobile menu ---------------- */
+  const navToggle = $("#navToggle");
+  const mobileMenu = $("#mobileMenu");
+
+  function setMenu(open) {
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    mobileMenu.classList.toggle("is-open", open);
+    mobileMenu.setAttribute("aria-hidden", String(!open));
+    document.body.classList.toggle("no-scroll", open);
+  }
+  navToggle.addEventListener("click", () => {
+    setMenu(navToggle.getAttribute("aria-expanded") !== "true");
+  });
+  $$("#mobileMenu a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") setMenu(false);
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && navToggle.getAttribute("aria-expanded") === "true") setMenu(false);
+  });
+
+  /* ---------------- Scroll reveal ---------------- */
+  const revealEls = $$(".reveal");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* ---------------- Modal helpers ---------------- */
+  let lastFocused = null;
+
+  function openModal(modal) {
+    lastFocused = document.activeElement;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
+    const focusable = modal.querySelector("button, [href], input, select, textarea");
+    if (focusable) focusable.focus();
+  }
+  function closeModal(modal) {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    if (!$(".modal.is-open")) document.body.classList.remove("no-scroll");
+    if (lastFocused instanceof HTMLElement) lastFocused.focus();
+  }
+  $$(".modal").forEach((modal) => {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal(modal);
+      if (e.target.closest("[data-close-modal]")) closeModal(modal);
+    });
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const open = $(".modal.is-open");
+    if (open) closeModal(open);
+  });
+
+  const policyModal = $("#policyModal");
+  $$("[data-open-policy]").forEach((btn) =>
+    btn.addEventListener("click", () => openModal(policyModal))
+  );
+
+  /* ---------------- Toast ---------------- */
+  const toast = $("#toast");
+  const toastText = $("#toastText");
+  let toastTimer = null;
+  function showToast(msg) {
+    toastText.textContent = msg;
+    toast.classList.add("is-open");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("is-open"), 3200);
+  }
+
+  /* ---------------- Form validation ---------------- */
+  const form = $("#applyForm");
+  const submitBtn = $("#submitBtn");
+  const successModal = $("#successModal");
+  const consentError = $("#consentError");
+
+  const validators = {
+    company: (v) => (v.trim().length >= 1 ? "" : "브랜드 또는 회사명을 입력해 주세요."),
+    manager: (v) => (v.trim().length >= 1 ? "" : "담당자명을 입력해 주세요."),
+    phone: (v) => {
+      const t = v.replace(/[\s()-]/g, "");
+      if (!t) return "연락처를 입력해 주세요.";
+      if (!/^0\d{8,10}$/.test(t)) return "연락처 형식을 확인해 주세요. (예: 010-0000-0000)";
+      return "";
+    },
+    email: (v) => {
+      if (!v.trim()) return "이메일을 입력해 주세요.";
+      if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v.trim())) return "이메일 형식을 확인해 주세요.";
+      return "";
+    },
+    message: (v) => (v.trim().length >= 5 ? "" : "문의 내용을 5자 이상 적어 주세요."),
+  };
+
+  function fieldOf(name) {
+    const el = form.elements[name];
+    return el && el.closest ? el.closest(".field") : null;
+  }
+  function setError(name, message) {
+    const field = fieldOf(name);
+    if (!field) return;
+    const msgEl = field.querySelector('[data-error-for="' + name + '"]');
+    field.classList.toggle("has-error", Boolean(message));
+    if (msgEl) msgEl.textContent = message || "";
+    const control = form.elements[name];
+    if (control && control.setAttribute) {
+      if (message) control.setAttribute("aria-invalid", "true");
+      else control.removeAttribute("aria-invalid");
+    }
+  }
+
+  function validateField(name) {
+    const validator = validators[name];
+    if (!validator) return "";
+    const v = (form.elements[name] && form.elements[name].value) || "";
+    const msg = validator(v);
+    setError(name, msg);
+    return msg;
+  }
+
+  Object.keys(validators).forEach((name) => {
+    const el = form.elements[name];
+    if (!el) return;
+    el.addEventListener("blur", () => validateField(name));
+    el.addEventListener("input", () => {
+      const field = fieldOf(name);
+      if (field && field.classList.contains("has-error")) validateField(name);
+    });
+  });
+
+  // service radio group
+  $$('input[name="service"]', form).forEach((radio) =>
+    radio.addEventListener("change", () => setError("service", ""))
+  );
+  $("#consent").addEventListener("change", () => {
+    if ($("#consent").checked) consentError.classList.remove("show");
+  });
+
+  /* ---------------- Submit ---------------- */
+  function collect() {
+    const fd = new FormData(form);
+    const obj = {};
+    fd.forEach((value, key) => {
+      obj[key] = typeof value === "string" ? value.trim() : value;
+    });
+    return obj;
+  }
+
+  function makeRef() {
+    const d = new Date();
+    const pad = (n, l) => String(n).padStart(l || 2, "0");
+    const rnd = Math.floor(Math.random() * 9000) + 1000;
+    return "DB-" + pad(d.getFullYear() % 100) + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + rnd;
+  }
+
+  function storeLocally(payload) {
+    try {
+      const key = "dreambricks_applications";
+      const prev = JSON.parse(localStorage.getItem(key) || "[]");
+      prev.push(payload);
+      localStorage.setItem(key, JSON.stringify(prev.slice(-20)));
+    } catch (err) {
+      /* 저장 실패는 무시합니다 (시크릿 모드 등) */
+    }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    fallbackCopy(text);
+    return Promise.resolve();
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  let lastPayload = null;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    consentError.classList.remove("show");
+
+    // 1) 필수 항목 검증
+    let firstInvalid = null;
+    Object.keys(validators).forEach((name) => {
+      const msg = validateField(name);
+      if (msg && !firstInvalid) firstInvalid = form.elements[name];
+    });
+
+    const serviceChecked = $('input[name="service"]:checked', form);
+    if (!serviceChecked) {
+      setError("service", "희망 서비스를 선택해 주세요.");
+      if (!firstInvalid) firstInvalid = $('input[name="service"]', form);
+    } else {
+      setError("service", "");
+    }
+
+    if (!$("#consent").checked) {
+      consentError.classList.add("show");
+      if (!firstInvalid) firstInvalid = $("#consent");
+    }
+
+    if (firstInvalid) {
+      showToast("필수 항목을 확인해 주세요.");
+      firstInvalid.focus({ preventScroll: true });
+      firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    // 2) 전송
+    const data = collect();
+    data.submittedAt = new Date().toISOString();
+    data.page = location.href;
+    lastPayload = data;
+
+    submitBtn.classList.add("is-loading");
+    submitBtn.disabled = true;
+    submitBtn.querySelector(".btn-label").textContent = "보내는 중…";
+
+    try {
+      if (FORM_ENDPOINT) {
+        await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+      } else {
+        // 전송 채널이 연결되기 전에는 브라우저에만 보관합니다.
+        storeLocally(data);
+        await new Promise((r) => setTimeout(r, 700));
+      }
+
+      $("#refNumber").textContent = makeRef();
+      $("#deliveryNote").hidden = Boolean(FORM_ENDPOINT);
+      form.reset();
+      $$(".field.has-error").forEach((f) => f.classList.remove("has-error"));
+      openModal(successModal);
+    } catch (err) {
+      showToast("전송에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+      storeLocally(data);
+    } finally {
+      submitBtn.classList.remove("is-loading");
+      submitBtn.disabled = false;
+      submitBtn.querySelector(".btn-label").textContent = "상담 신청 보내기";
+    }
+  });
+
+  $("#copyBtn").addEventListener("click", () => {
+    if (!lastPayload) return;
+    const lines = [
+      "[드림브릭스 상담 신청]",
+      "브랜드/회사명: " + (lastPayload.company || ""),
+      "담당자명: " + (lastPayload.manager || ""),
+      "연락처: " + (lastPayload.phone || ""),
+      "이메일: " + (lastPayload.email || ""),
+      "희망 서비스: " + (lastPayload.service || ""),
+      "월 예상 예산: " + (lastPayload.budget || "-"),
+      "관심 채널: " + (lastPayload.channel || "-"),
+      "문의 내용: " + (lastPayload.message || ""),
+    ];
+    copyText(lines.join("\n")).then(() => showToast("신청 내용을 복사했습니다."));
+  });
+})();
+</script>
+</body>
+</html>
